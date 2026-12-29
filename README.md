@@ -130,4 +130,4 @@ Put your ROM (with the standard header, see `rom.py`) at `rom/strider.nes`; run 
 - [Displaced Gamers](https://www.thetvdb.com/series/displaced-gamers/episodes/10023662), "The Physics Nightmare and Bizarre
   Jumping of Strider (NES)": their published Game Genie codes showed where the physics code is. None of their codes is used.
 - All code in this project was built with Claude, from Anthropic, under the maintainer's supervision.
-  It may be used by asking for permission and quoting the source.
+  What this project adds is licensed under PolyForm Noncommercial 1.0.0; see [LICENSE](LICENSE).
