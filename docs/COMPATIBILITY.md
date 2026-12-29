@@ -4,6 +4,8 @@ Enhanced build 12 (`C0E57674`) and Enhanced Plus build 3 (`1EA7622D`), 2026-12-2
 The builds after them (13 and 4) add only the ribbon on the title; they ran in Mesen.
 Enhanced build 15 (cartridge memory is new) and Plus build 7 were tested again, with a fight that uses the spare sprite list: Mesen and Nestopia (both), FCEUX and Mednafen
 (Enhanced), 2026-12-28. After the last corrections (speeches, arrow) both ran again in Mesen and Nestopia.
+Enhanced build 16 (`B3514A94`) and Plus build 8 (`0DA67054`), 2026-12-29, differ from them only in the ribbon's letters: the title and the start of the first stage
+ran in Mesen and, for the first time, in the QuickNES core. The tests below were not repeated.
 Only what is marked "tested" was run. Everything else is an expectation from the data below, not a result.
 
 ## Emulators
@@ -14,7 +16,8 @@ Only what is marked "tested" was run. Everything else is an expectation from the
 | FCEUX 2.6.5 | tested | tested, with a restart | common test plan |
 | Mednafen 1.32.1 | tested | tested, with a restart | keys typed by the clock, checked by pictures and the save file |
 | Mesen core in RetroArch on the Steam Deck | played by the user | played by the user | first stage; a report of slowdown at the lightning could not be reproduced (below) |
-| RetroArch: FCEUmm, QuickNES, Mesen on a PC; Android emulators | not tested | not tested | |
+| QuickNES (libretro core `ebe10a0`, without RetroArch) | title and start only | title and start only | title, new game, first stage standing still, 60 steps in 60 pictures |
+| RetroArch: FCEUmm, Mesen on a PC; Android emulators | not tested | not tested | |
 
 The common test plan: title, new game, first stage, walk, jump, pause menu, back to the stage. Plus also: choosing a slot, the save after a change of
 progress (set in memory), the map, and after a new start of the emulator the slot on the title and the progress in the game.

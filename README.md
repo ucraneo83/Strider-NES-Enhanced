@@ -53,6 +53,7 @@ As in the original, you cannot jump twice in a row in the same direction, so one
 **Enhanced Plus**
 | Build | Date | CRC32 | Changes |
 |---|---|---|---|
+| 8 | 2026-12-29 | `0DA67054` | the N and A of the ENHANCED ribbon are as thick as its other letters; nothing else changed |
 | 7 | 2026-12-28 | `0CC4B7BB` | fixed: frozen figures while attacking, invisible speeches (as in Enhanced build 15); arrow: on the spike floor too, back to the ship, clearer when climbing and falling |
 | 6 | 2026-12-27 | `510A088E` | trial: an arrow to the next goal, in Kazakh only |
 | 5 | 2026-12-27 | `11918219` | next goal corrected, as in Enhanced build 14; map: the Red Dragon added, stage 8 is Los Angeles, magnet walls are drawn |
@@ -64,6 +65,7 @@ As in the original, you cannot jump twice in a row in the same direction, so one
 **Enhanced**
 | Build | Date | CRC32 | Changes |
 |---|---|---|---|
+| 16 | 2026-12-29 | `B3514A94` | the N and A of the ENHANCED ribbon are as thick as its other letters; nothing else changed |
 | 15 | 2026-12-28 | `B2338D7B` | fixed: figures and camera froze for up to a third of a second while attacking without a pause; the texts of speeches inside a stage were invisible (faults of our earlier builds, not of the original). Needs 8 KB of cartridge memory, named in the header |
 | 14 | 2026-12-27 | `4AD73A44` | pause menu: the next goal in the right order and place, with the boots you need |
 | 13 | 2026-12-27 | `F00A5FA9` | ENHANCED ribbon on the title |
