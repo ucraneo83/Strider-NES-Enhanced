@@ -1,0 +1,7 @@
+wait 200
+shot 7title
+press start 4 700
+peek 48B 5
+check 48B 03 the level is back after a restart
+check 48E C0 the files are back
+shot 8dragon

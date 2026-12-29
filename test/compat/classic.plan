@@ -1,0 +1,16 @@
+wait 200
+shot 1title
+press start 4 1500
+tapuntil a CB 00 4500
+wait 260
+shot 2stage
+check 48C 80 a new game has begun
+press right 60 4
+press right+a 20 60
+shot 3play
+press select 4 170
+shot 4menu
+press select 4 170
+check 4A0 00 back in the stage
+press left 40 20
+shot 6back

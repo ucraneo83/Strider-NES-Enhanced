@@ -1,0 +1,30 @@
+wait 200
+shot 1title
+press right 4 30
+checksave 31 01 right shows slot 2
+press left 4 30
+checksave 31 00 left shows slot 1
+press start 4 1500
+tapuntil a CB 00 4500
+wait 260
+shot 2stage
+check 48C 80 a new game has begun
+checksave 0 53 the new game is in slot 1
+press right 60 4
+press right+a 20 60
+shot 3play
+poke 48B 03
+poke 48C C0
+poke 48E C0
+wait 8
+save 0 16
+checksave A 03 a change of level is saved
+press select 4 170
+shot 4menu
+press start 4 60
+shot 5map
+press start 4 170
+press select 4 170
+check 4A0 00 back in the stage
+press left 40 20
+shot 6back

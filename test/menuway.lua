@@ -1,0 +1,5 @@
+-- the real menus after a file: which keys lead to ANALYZE and back into the stage? KEYS = list of button:pause
+local T = dofile(os.getenv("ST").."/lib.lua")
+T.run(function() T.start(os.getenv("STATE")); T.wait(60); local i = 0; T.shot("k00"); for b, w in os.getenv("KEYS"):gmatch("(%a+):(%d+)") do i = i + 1; T.press(b, 4, tonumber(w)); T.shot(string.format("k%02d_%s", i, b)); T.log("%s: arrow "..emu.read(0x3D, emu.memType.nesSaveRam).." stage %d, 4A0 %02X, files %02X analysed %02X", b, T.r(0xCB), T.r(0x4A0), T.r(0x48E), T.r(0x48F)) end
+  if os.getenv("TOSTAGE") then local n = 0; while T.r(0xCB) ~= 0 and n < 20 do n = n + 1; if n == 1 then T.press("up", 4, 60) end; T.press("a", 4, 200); if n % 3 == 0 then T.shot(string.format("y%02d", n)) end end; T.wait(300); T.shot("z"); T.check(T.r(0xCB) == 0, "in the stage: arrow %d, files %02X analysed %02X", emu.read(0x3D, emu.memType.nesSaveRam), T.r(0x48E), T.r(0x48F))
+    local s = T.mark(); local fh = io.open(os.getenv("STATES").."/"..os.getenv("TOSTAGE")..".mss", "wb"); fh:write(s); fh:close() end end)

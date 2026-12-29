@@ -1,0 +1,37 @@
+L jump into wall: rise 61.0 air 26 hang 0 closest 12.5
+L push: gap 12.5..16.0 moves 36
+L jump at wall (push): rise 13.0
+L jump at wall (neutral): rise 63.0
+L free jump: rise 63.0 air 43
+R jump into wall: rise 51.0 air 26 hang 0 closest 12.5
+R push: gap 12.5..16.0 moves 36
+R jump at wall (push): rise 13.0
+R jump at wall (neutral): rise 51.0
+R free jump: rise 51.0 air 40
+ceiling jump (still): rise 21.0 air 31 still 0 dx 0.0
+ceiling jump (right): rise 21.0 air 32 still 1 dx 70.5
+ceiling jump (left): rise 21.0 air 31 still 3 dx -75.0
+A 0 frames before landing: jumps
+A 1 frames before landing: ignored
+A 2 frames before landing: ignored
+A 3 frames before landing: ignored
+A 4 frames before landing: ignored
+A 5 frames before landing: ignored
+A 6 frames before landing: ignored
+A 8 frames before landing: ignored
+slope up right: x 802.2 y 878.0..911.0 largest step 3 px, reversals 2, ends on the ground
+slope down right: x 973.0 y 847.0..912.0 largest step 11 px, reversals 8, ends on the ground
+slope up left: x 925.8 y 877.0..911.0 largest step 8 px, reversals 4, ends on the ground
+slope down left: x 727.5 y 847.0..912.0 largest step 6 px, reversals 4, ends on the ground
+L tri turn 14, A -6..+8: ...............
+L tri turn 17, A -6..+8: .......OOOOOOOO
+L tri total 8 of 30
+L tri turn 20, A -6..+8: .......OOOOOOO.
+L tri turn 24, A -6..+8: .......OOO.....
+L tri total 10 of 30
+R tri turn 14, A -6..+8: ...............
+R tri turn 17, A -6..+8: ...............
+R tri total 0 of 30
+R tri turn 20, A -6..+8: .......OOOOOOO.
+R tri turn 24, A -6..+8: .......OOO.....
+R tri total 10 of 30

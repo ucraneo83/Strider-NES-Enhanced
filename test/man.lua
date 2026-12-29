@@ -1,0 +1,9 @@
+-- the man at file 2: go to him, then wait and look, then to the file
+local T = dofile(os.getenv("ST").."/lib.lua")
+T.run(function() T.start(os.getenv("STATE")); T.w(0x48F, 0x80); local lv = T.r(0x48B); local n = 0
+  local draw, bad = {}, 0; local art = io.open(os.getenv("ART"), "rb"):read("a"); T.onexec(0xC161, function() for s = 0, 236, 4 do local t = T.r(0x701 + s); if T.r(0x700 + s) < 0xEF and t >= 0x58 and t <= 0x5B then draw[#draw+1] = n end end end)
+  while n < 1300 do n = n + 1; T.w(0x569, 0x26); local x = T.wx(); if n < 260 then T.hold(x > 388 and "left" or "") elseif n > 700 then T.hold(x < 450 and "right" or x > 460 and "left" or (n % 60 < 20 and "a" or "")) else T.hold(os.getenv("KEY") and n > 420 and n % 40 < 4 and os.getenv("KEY") or "") end; T.wait(1); if n % 50 == 0 then T.shot(string.format("m%04d", n)) end; if T.r(0x7F0) < 0xEF and T.r(0x4A0) == 0 and T.r(0x7F1) >= 0x58 and T.r(0x7F1) <= 0x5B then local sh = emu.read(0x3C, emu.memType.nesSaveRam); for q = 0, 63 do if emu.read(0x580 + q, emu.memType.nesPpuMemory) ~= art:byte((sh - 1) * 64 + q + 1) then bad = bad + 1; break end end end
+    if T.r(0x48E) & 0x40 ~= 0 then T.log("file 2 after %d pictures at %.0f,%.0f, level %d", n, T.wx(), T.wy(), T.r(0x48B)); break end end
+  T.log("the game itself shows the tiles at %s", #draw > 0 and draw[1].." to "..draw[#draw]..", "..#draw.." times" or "never")
+  T.wait(150); T.shot("m9end"); T.log("files %02X analysed %02X level %d arrow %d", T.r(0x48E), T.r(0x48F), T.r(0x48B), select(2, pcall(emu.read, 0x3D, emu.memType.nesSaveRam)) or 0); T.check(bad == 0, "arrow with wrong tiles in %d pictures", bad); T.check(T.r(0x48E) & 0x40 ~= 0, "file 2") 
+  if T.r(0x48E) & 0x40 ~= 0 then local s = T.mark(); local fh = io.open(os.getenv("STATES").."/file2.mss", "wb"); fh:write(s); fh:close() end end)
