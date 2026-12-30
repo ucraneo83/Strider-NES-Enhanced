@@ -12,6 +12,9 @@ shownLevel = $6035          ; from 0
 slotText = $6040            ; 15 letters for the picture interrupt
 
   .include "map5.s"
+  upto $BA1E
+  UNPACK_3
+  .assert * <= $BAB6, error, "into a map"
   upto $BEBC
 checkSum:                   ; X = copy
   lda #$5A
@@ -61,6 +64,8 @@ menuEntry:
   jmp inMenu
 goalEntry:
   jmp goalText
+textEntry:
+  jmp sendText
 doSave:                     ; the progress has changed
   lda saveSlot
   bpl :+

@@ -137,6 +137,13 @@ drawFrame:
   cpx #frameEnd-frameRows
   bne @next
   rts
+.ifndef NO_COMBAT
+swingStart:                 ; every swing has a number, so that it hits an enemy only once (combat_fixed.s)
+  inc swingNo
+  bne :+
+  inc swingNo
+: jmp $C037
+.endif
   fill $AAB2
 
 ; --- the two skills the game writes into the same box move down to its last two rows
@@ -175,5 +182,9 @@ drawText:                   ; Y = text, from `texts`
   adc #>texts
   tax
   jmp $B714
+.ifdef PLUS                  ; the rest of the stored screens' room: the unpacker of the arrow's directions
+  UNPACK_1
+  UNPACK_2
+.endif
   fill $B5D3
 .endif

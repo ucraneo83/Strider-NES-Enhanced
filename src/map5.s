@@ -88,26 +88,23 @@ inMenu:                     ; every step of the pause menu's own loop. X = 1: op
   lda $54
   and #$10
   bne openMap
-  ldx #hintEnd-hint-1       ; the picture interrupt writes the hint. Only here: while the menu loads, the loader uses the same way
-: lda hint,x
-  sta slotText,x
-  dex
-  bpl :-
-  lda #<slotText
-  sta $4F
-  lda #>slotText
-  sta $50
-  lda #<HINT_AT
-  sta $4D
-  lda #>HINT_AT
-  sta $4E
-  lda #hintEnd-hint
-  sta $51
+  tay                       ; 0
+  jsr sendText              ; Only here: while the menu loads, the loader uses the same way
   ldx #0
   rts
 bitsOf8: .byte $80, $40, $20, $10, $08, $04, $02, $01
 hint: .byte "START: MAP"
+hintOn:                     ; in the map page only the letters from $80 on are loaded
+  .repeat 10, i
+    .byte .strat("ARROW ON  ", i) | $80
+  .endrep
+hintOff:
+  .repeat 10, i
+    .byte .strat("ARROW OFF ", i) | $80
+  .endrep
 hintEnd:
+textTo:   .byte <HINT_AT, $4B, $4B
+textLast: .byte hintOn-hint-1, hintOff-hint-1, hintEnd-hint-1
 
 openMap:                    ; Start was pressed in the menu
   ldx #0
@@ -189,7 +186,10 @@ mapMain:                    ; a task of the game like the menu itself: it gives 
 @attr:
   lda #0
   cpx #8
-  bcs :+
+  bcc @white
+  cpx #48                   ; and the line about the arrow
+  bcc :+
+@white:
   lda #$AA
 : sta attrs,x
   dex
@@ -268,6 +268,18 @@ mapMain:                    ; a task of the game like the menu itself: it gives 
   sta $07F9
   lda #2
   sta $07FA
+  lda $54                   ; up or down: the arrow on or off
+  and #$0C
+  beq :+
+  lda arrowOff
+  eor #1
+  sta arrowOff
+  lda #$2B
+  jsr $C037
+: ldy arrowOff
+  iny
+  ldx #<(textEntry-1)
+  jsr callSave
   lda $54
   and #$F0
   beq @show
@@ -563,6 +575,7 @@ nameCol: .byte $60+13, $60+14, $60+13, $60+10, $60+10, $60+13, $60+11, $60+13, $
   .assert * <= $6600, error, "the map code is too long"
 mapEnd:
   .org mapCode + (mapEnd - MAP_CODE)
+  upto $B680                ; behind the data of stages 5 and 7
 ; two routines of the slots, here because of the room
 clearVisits:                ; the chosen slot's rooms
   ldx slotSel
@@ -584,4 +597,23 @@ checkVisits:                ; a slot written before there was a map
   bne clearVisits
   lda #1
   rts
-  .include "ribbon5.s"
+sendText:                   ; Y = 0: the menu's hint, 1 and 2: the arrow is on, off. The picture interrupt writes it
+  lda textTo,y
+  sta $4D
+  lda #$23
+  sta $4E
+  ldx textLast,y
+  ldy #10
+: lda hint,x
+  sta slotText-1,y
+  dex
+  dey
+  bne :-
+  lda #<slotText
+  sta $4F
+  lda #>slotText
+  sta $50
+  lda #10
+  sta $51
+  rts
+  .assert * <= $B84E, error, "into a map"

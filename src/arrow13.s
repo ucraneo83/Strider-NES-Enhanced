@@ -1,22 +1,18 @@
-; Enhanced Plus, bank 13: the arrow to the next goal (docs/ARROW.md). Trial: Kazakh only.
-; The code runs in the battery memory at $6800, because it is needed in every step and reads three banks; the title copies it there.
+; Enhanced Plus, bank 13: the arrow to the next goal (docs/ARROW.md), for every country.
+; The code runs in the battery memory at $6800, because it is needed in every step and reads two banks; the title copies it there.
+; The directions are packed (tools/routes/arrows.py) in five places of the ROM and unpacked once to $6C00; a sum shows later whether they are still there.
 ARROW_CODE  = $6800
 ARROW_TILE  = $58           ; 4 tiles: in the whole game only four sparks of a boss's object use them (docs/ARROW.md)
 ARROW_X     = 40
 ARROW_Y     = 23            ; sprites appear one line lower
-  .include "arrowdata.inc"
   .include "spare13.s"
   upto $9F90
-arrowPats:
-  ARROW_PATTERNS
-  .assert * <= $A340, error, "too many patterns"
-  upto $A340
-arrowShip:
-  ARROW_SHIP
+arrowPack0:
+  ARROW_PACK0
   .assert * <= $A380, error, "into a tile of the game"
   upto $A3C0
-arrowTabs:
-  ARROW_TABLES
+arrowPack1:
+  ARROW_PACK1
   .assert * <= $A500, error, "into a tile of the game"
   upto $A540
 arrowLoad:                  ; the title begins
@@ -33,7 +29,7 @@ arrowLoad:                  ; the title begins
   dex
   stx arrowDir
   stx arrowShown
-  rts
+  jmp arrowCheck
 arrowRom:
   .org ARROW_CODE
 arrowStep:                  ; at the end of every step of a game that is saved
@@ -58,6 +54,7 @@ arrowStep:                  ; at the end of every step of a game that is saved
 @ours:
   lda $FF                   ; speech, a change of rooms
   ora $0524
+  ora arrowOff
   bne @noArrow
   ldy arrowDir
   bpl @known
@@ -132,7 +129,7 @@ arrowStep:                  ; at the end of every step of a game that is saved
   lda #>(ARROW_TILE*16)+$40
   sta $EB
   ldy #0
-: lda arrowArt,x
+: lda ARROW_ARTS,x
   sta $05C0,y
   inx
   iny
@@ -148,11 +145,6 @@ arrowStep:                  ; at the end of every step of a game that is saved
   rts
 : ldx #<(visitEntry-1)      ; every 8th step: the room, for the map and for the direction
   jsr callSave
-  lda place                 ; trial: Kazakh only
-  beq :+
-@toNone:
-  jmp @none
-:
   lda filesAnalysed
   eor #$FF
   and filesHeld
@@ -177,18 +169,42 @@ arrowStep:                  ; at the end of every step of a game that is saved
 @found:
   tya
   lsr a
-  tay
-  ldx arrowField,y          ; a goal in another country: to the ship too
-  bpl @field
+  bpl @search               ; always
 @ship:
-  ldx #5
-@field:
-  lda #<(13-8)
-  jsr $C12D
-  lda fieldLo,x
-  sta $00
-  lda fieldHi,x
+  lda #$FF                  ; no goal in the list: the way back to the ship
+@search:
+  sta $02
+  ldx stage
+  dex
+  bne :+
+  jmp @outside
+:
+  ldy #$FF
+@entry:                     ; the way for this stage and goal; the last one of a stage serves every other goal
+  iny
+  cpy #ARROW_WAYS
+  bcc :+
+  jmp @none                 ; the ship itself and the Red Dragon
+: lda arrowStage,y
+  cmp stage
+  bne @entry
+  lda arrowGoal,y
+  bmi @table
+  cmp $02
+  bne @entry
+@table:                     ; 64 bytes each
+  tya
+  lsr a
+  lsr a
+  clc
+  adc #>ARROW_TABS
   sta $01
+  tya
+  ror a
+  ror a
+  ror a
+  and #$C0
+  sta $00
   lda hereRow
   asl a
   asl a
@@ -204,10 +220,11 @@ arrowStep:                  ; at the end of every step of a game that is saved
   rol $01
   asl a
   rol $01
-  adc #<arrowPats           ; carry is clear
+  ldy stage                 ; every stage has patterns of its own; carry is clear
+  adc arrowPatLo,y
   sta $00
   lda $01
-  adc #>arrowPats
+  adc arrowPatHi,y
   sta $01
   lda hereY                 ; part of the room: 4 x (line / 60) + column / 64
   ldy #$FC
@@ -235,32 +252,96 @@ arrowStep:                  ; at the end of every step of a game that is saved
   lsr a
 : and #15
   cmp #15
-  beq :+                    ; in the air over nothing: the last direction stays
-  cmp #14
-  bne @way
-  lda #$FF                  ; no way known from here: no arrow
+  beq @bank                 ; in the air over nothing: the last direction stays
 @way:
   cmp arrowNext             ; turns only when the direction is the same twice: no flicker at the edge of a part
   sta arrowNext
-  bne :+
+  bne @bank
   sta arrowDir
-: lda $5E
+@bank:
+  lda $5E
   jmp $C12D
 @none:
   lda #$FF
   sta arrowDir
+  bmi @bank                 ; always
+@outside:                   ; Egypt, outside: one straight road. Right to the goals of Egypt, left to the ship, where he landed: jump
+  ldx #2
+  lda $02
+  lsr a
+  cmp #1                    ; goals 2 and 3
+  beq @road
+  ldx #6
+  lda hereCol
+  bne @road
+  lda hereX
+  cmp #32
+  bcs @road
+  ldx #0
+@road:
+  txa
+  bpl @way                  ; always
+arrowStage:
+  ARROW_STAGES
+arrowGoal:                  ; number in goalList (goal5.s), $FF: all others
+  ARROW_GOALS
+arrowPatLo:
+  ARROW_PATLO
+arrowPatHi:
+  ARROW_PATHI
+arrowCheck:                 ; are the directions still in the battery memory? The mark is set when they are complete
+  lda arrowMark
+  cmp #ARROW_MARK
+  bne @unpack
+  ldy #0
+  sty $00
+  ldx #0                    ; high byte of the sum
+  lda #>ARROW_TABS
+  sta $01
+  tya
+@sum:
+  clc
+  adc ($00),y
+  bcc :+
+  inx
+: iny
+  bne @sum
+  pha
+  inc $01
+  lda $01
+  cmp #>ARROW_TABS+ARROW_PAGES
+  pla
+  bcc @sum
+  cmp #<ARROW_SUM
+  bne @unpack
+  cpx #>ARROW_SUM
+  beq @there
+@unpack:
+  lda #<(1-8)
+  jsr $C12D
+  ldx #0
+  stx arrowOff
+: lda unpackRom1,x
+  sta UNPACK,x
+  lda unpackRom2,x
+  sta UNPACK+$100,x
+  inx
+  bne :-
+  lda #<(5-8)
+  jsr $C12D
+: lda unpackRom3,x
+  sta UNPACK_AT3,x
+  inx
+  bne :-
+  jmp UNPACK
+@there:
   rts
-arrowField: .byte 0, 1, $FF, $FF, 2, $FF, $FF, 3, $FF, 4, $FF, $FF, $FF, $FF     ; goal -> table
-fieldLo: .byte <arrowTabs, <(arrowTabs+64), <(arrowTabs+128), <(arrowTabs+192), <(arrowTabs+256), <arrowShip
-fieldHi: .byte >arrowTabs, >(arrowTabs+64), >(arrowTabs+128), >(arrowTabs+192), >(arrowTabs+256), >arrowShip
 arrowAt:                    ; line and column, in the places of the sprite list
   .byte ARROW_Y, ARROW_X, 0, 0,  ARROW_Y, ARROW_X+8, 0, 0,  ARROW_Y+8, ARROW_X, 0, 0,  ARROW_Y+8, ARROW_X+8
 arrowShape: .byte 1, 3, 2, 3, 1, 3, 2, 3        ; per direction
 arrowArtAt: .byte 0, 64, 128
 arrowMap:
   ARROW_MAP
-arrowArt:
-  ARROW_ART
 arrowEnd:
   .assert arrowEnd - ARROW_CODE <= $300, error, "more than three pages"
   .org arrowRom + (arrowEnd - ARROW_CODE)

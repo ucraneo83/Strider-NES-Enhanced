@@ -7,10 +7,10 @@ class Cpu(ns["Cpu"]):
     wram = bytearray(0x2000); cut = None; n = m = 0
     def rd(s, a): return s.wram[a - 0x6000] if 0x6000 <= a < 0x8000 else super().rd(a)
     def wr(s, a, v):
+        if a == 0x2000: return                               # the interrupt is off while the arrow is unpacked
         if 0x6000 <= a < 0x8000:
             if s.cut is not None and s.n == s.cut: raise Cut()
             s.n += 1; s.m += a < 0x6030; s.wram[a - 0x6000] = v        # m: writes to the slots
-        elif a in (0x2006, 0x2007): pass                          # the ribbon: test/ribbon_sim.py
         else: super().wr(a, v)
 orig, rom = (open(p, "rb").read()[16:] for p in sys.argv[1:3])
 L = {l.split()[2][1:]: int(l.split()[1], 16) for l in open(sys.argv[3])}
@@ -18,7 +18,7 @@ c = Cpu(rom, rom); R = random.Random(5); bad = 0
 def fail(*a):
     global bad; bad += 1
     if bad < 15: print("WRONG", *a)
-c.wram = bytearray(0x2000); c.cut = None; c.run(L["arrowLoad"], bytes(0x800), 0, 0, 0, 0, bank=13); ARROW = bytes(c.wram[0x800:0xB00])       # what the title puts there
+c.wram = bytearray(0x2000); c.cut = None; c.run(L["arrowLoad"], bytes(0x800), 0, 0, 0, 0, bank=13, limit=5000000); ARROW = bytes(c.wram[0x800:0xB00])       # what the title puts there
 def call(name, ram, wram, cut=None, x=0, bank=6 + 8):
     """returns the memory after the call; on a cut only the save memory counts"""
     c.wram = bytearray(wram); c.wram[0x800:0xB00] = ARROW; c.cut, c.n = cut, 0; c.m = 0; r = bytearray(ram); r[0x5E] = bank - 8 & 255

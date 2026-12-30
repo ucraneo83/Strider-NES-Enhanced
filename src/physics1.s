@@ -115,6 +115,10 @@ stepDown:                   ; A = the slope below the feet (1 or 2)
   .include "combat.s"
   fill $95CE
 
+.ifndef NO_COMBAT
+  upto $97CD
+  jsr swingStart            ; (the original: only the sound, $C037)
+.endif
 ; --- the triangle jump is also possible while the jump is still running
   upto $97E6
   jmp triInJump

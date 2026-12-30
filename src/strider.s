@@ -4,6 +4,10 @@
 .feature org_per_seg
 
 .include "ram.inc"
+.ifdef PLUS
+  .include "arrowdata.inc"
+  .include "unpack1.s"
+.endif
 .ifdef NO_MENU                ; the blade hook is in the space the menu changes free
   .ifndef NO_BLADE
     NO_BLADE = 1
@@ -116,6 +120,12 @@ BANK 2
 .endif
   upto $C000
 BANK 3
+.ifdef PLUS                  ; packed directions of the arrow
+  upto $A25B
+arrowPack4:
+  ARROW_PACK4
+  .assert * <= $A300, error, "into a tile of the game"
+.endif
   .include "blade3.s"
   upto $C000
 BANK 4
@@ -126,7 +136,6 @@ BANK 5
 .else
   upto $A530
   .include "title5.s"
-  .include "ribbon5.s"
 .endif
   upto $C000
 BANK 6
@@ -148,6 +157,12 @@ BANK 7
 .endif
   upto $C000
 BANK 8
+.ifdef PLUS                  ; packed directions of the arrow
+  upto $8D50
+arrowPack3:
+  ARROW_PACK3
+  .assert * <= $8E90, error, "into a tile of the game"
+.endif
   upto $C000
 BANK 9
 .ifdef PLUS
@@ -159,6 +174,12 @@ BANK 10
 BANK 11
   upto $C000
 BANK 12
+.ifdef PLUS                  ; packed directions of the arrow
+  upto $B640
+arrowPack2:
+  ARROW_PACK2
+  .assert * <= $B800, error, "into a tile of the game"
+.endif
   upto $C000
 BANK 13
 .ifdef PLUS
@@ -179,6 +200,7 @@ BANK 15
   .include "speed_high1.s"
   .include "combat_fixed.s"
   .include "speed_high.s"
+  .include "onehit.s"
 .ifndef NO_PHYSICS
   .include "physics_last.s"
 .endif

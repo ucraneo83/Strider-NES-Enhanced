@@ -1,6 +1,7 @@
 # Map page (Enhanced Plus)
 
 Pause menu (Select), then **Start**: a map of the place. Any of A, B, Select or Start goes back to the menu. The menu says `START: MAP`.
+Up or Down turns the arrow to the next goal off or on (docs/ARROW.md).
 
 - One room of the game (one screen) is 16 x 16 pixels. Its walls and platforms are the real ones, one pixel per 16 px tile.
 - Only rooms Strider has been in are shown. The room he is in is white; a blinking arrow points at him.

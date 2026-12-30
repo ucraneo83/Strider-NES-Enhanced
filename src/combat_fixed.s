@@ -16,8 +16,7 @@
   pla
   sta $056A
   fill $EA24                ; entry: no shot on the screen
-  lda swordX
-  ora swordY
+  jsr swordThere
   ora $04D5
   beq @out
   lda swordX
@@ -44,7 +43,7 @@
   jsr swordBox
   ldy #$28
   lda ($F1),y
-  jsr $EA6D
+  jsr hitMark
   sta $0A
 @out:
   fill $EA65

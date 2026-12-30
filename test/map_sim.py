@@ -11,6 +11,7 @@ def fail(*a):
 class Cpu(ns["Cpu"]):
     def rd(s, a): return s.w[a - 0x6000] if 0x6000 <= a < 0x8000 else super().rd(a)
     def wr(s, a, v):
+        if a == 0x2000: return                               # the interrupt is off while the arrow is unpacked
         if 0x6000 <= a < 0x8000: s.w[a - 0x6000] = v
         elif a == 0x2006: s.adr = (s.adr << 8 | v) & 0xFFFF
         elif a == 0x2007: s.v[s.adr & 0x3FFF] = v; s.adr += 1
@@ -26,6 +27,7 @@ def want(n, col, row):                                       # 16 lines of 16 pi
     w = [M.wall(t) for t in M.types(s2, SET[n][k])]; sc = scr + M.R(b, mp + row * 8 + col) * 64; g = []
     for y in range(15): g.append([w[M.R(b, blk + M.R(b, sc + (y >> 1) * 8 + (x >> 1)) * 5 + (y & 1) * 2 + (x & 1))] for x in range(16)])
     return g + [g[14]]
+press = []                                                   # buttons for the open map, one per picture
 def run(pc, ram, bank, stop=None, stub=()):
     r = c.ram = bytearray(ram); c.A = c.X = c.Y = c.C = c.N = c.Z = c.V = 0; c.bank = bank; c.sh = []; c.sw = 0; c.S = 0xE0; c.cyc = 0; c.pc = pc; c.push(0xFF); c.push(0xFE); steps = []; t0 = 0
     while c.pc not in (0xFFFF, stop):
@@ -33,7 +35,7 @@ def run(pc, ram, bank, stop=None, stub=()):
             if c.pc == 0xC023:
                 steps.append(c.cyc - t0); t0 = c.cyc
                 if c.ram[0x46] == 0x1E and len(steps) > 200: return steps
-                if c.ram[0x46] == 0x1E: c.ram[0x54] = 0x10 if len(steps) > 150 else 0; steps += [0] * 40
+                if c.ram[0x46] == 0x1E: c.ram[0x54] = press.pop() if press else 0x10 if len(steps) > 150 else 0; steps += [0] * 40
                 for z in list(range(16)): c.ram[z] = R.getrandbits(8)            # sound and controllers use them in between
                 if c.bank != 1: fail("the time is given back in bank", c.bank)
                 c.bank = 1
@@ -94,6 +96,14 @@ for n, (name, st, rows) in enumerate(PLACES):
         if miss: fail(name, "%d pixels differ" % miss)
         print("%-12s slot %d: %2d rooms, %d pixels wrong, %d pictures to open" % (name, slot + 1, len(been), miss, len(m))); pics.append((name, pic))
 print("longest step %d cycles (a picture has 29,780)" % longest)
+# the switch of the arrow: up or down in the map, and what the page says
+for was in (0, 1):
+    for key in (0, 8, 4, 1, 2, 0x18):
+        c.w[0x1EE1] = was; q = bytearray(c.ram); q[0x54] = 0x80 | key; q[0x51] = 0; r = bytearray(q); r[0x54] = 0x10; run(L["inMenu"], r, 5); press[:] = [key]
+        run(L["mapMain"], c.ram, 1, 0xA6D2, (0xC037, 0xB465, 0xC03D, 0xC046, 0xC023, 0xC040, 0xC04E)); now = was ^ (key in (8, 4, 0x18)); t = bytes(b & 0x7F for b in c.w[(c.ram[0x4F] | c.ram[0x50] << 8) - 0x6000:][:c.ram[0x51]])
+        if c.w[0x1EE1] != now or t != (b"ARROW OFF " if now else b"ARROW ON  ") or (c.ram[0x4E], c.ram[0x4D]) != (0x23, 0x4B): fail("switch", was, key, c.w[0x1EE1], t)
+        if any(not b & 0x80 for b in c.w[(c.ram[0x4F] | c.ram[0x50] << 8) - 0x6000:][:c.ram[0x51]]): fail("letters that the map replaces")
+        if [c.v[0x23C0 + 48 + i] for i in range(8)] != [0xAA] * 8: fail("colour of the switch")
 # slots: a new game forgets the rooms, a game goes on with them, an older save without a map is cleared
 for k in range(3):
     w = bytearray(R.randbytes(0x2000)); w[:0x30] = bytes(0x30); w[0x31] = k; c.w = w; r = bytearray(0x800); r[0x5C] = 0; r[0x5E] = 6
@@ -101,7 +111,7 @@ for k in range(3):
         c.ram = bytearray(r); c.run(L["callSave"], c.ram, 0, (L["begin"] - 1) & 255, 0, 0, bank=14); return bytes(c.w[0x80 + 80 * k:0x80 + 80 * k + 80])
     a = begin()
     if any(a[:79]) or a[79] != 0x4D: fail("new game keeps rooms")
-    others = bytes(c.w[0x80:0x170]); r2 = bytearray(0x800); r2[0x48B:0x490] = b"\x03\x80\0\0\0"; r2[0x4FC] = 1; r2[0x4FD] = 0; r2[0x5E] = 6; keep = bytes(c.w); c.run(L["arrowLoad"], bytes(0x800), 0, 0, 0, 0, bank=13); a13 = bytes(c.w[0x800:0xB00]); c.w = bytearray(keep); c.w[0x800:0xB00] = a13; c.run(L["checkSave"], r2, 0, 0, 0, 0, bank=14)
+    others = bytes(c.w[0x80:0x170]); r2 = bytearray(0x800); r2[0x48B:0x490] = b"\x03\x80\0\0\0"; r2[0x4FC] = 1; r2[0x4FD] = 0; r2[0x5E] = 6; keep = bytes(c.w); c.run(L["arrowLoad"], bytes(0x800), 0, 0, 0, 0, bank=13, limit=5000000); a13 = bytes(c.w[0x800:0xB00]); c.w = bytearray(keep); c.w[0x800:0xB00] = a13; c.run(L["checkSave"], r2, 0, 0, 0, 0, bank=14)
     c.w[0x80 + 80 * k + 5] = 0x5A
     if begin()[5] != 0x5A: fail("a game that goes on loses its rooms")
     c.w[0x80 + 80 * k + 79] = 0

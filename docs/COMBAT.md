@@ -10,8 +10,13 @@ What the original does (measured, first stage):
 
 What changed:
 - The point becomes a box over the drawn blade (26 px down, 8 px longer to both sides) during steps 2 to 7, also
-  under a low roof. An enemy that was hit ignores the sword for 10 frames, as before, so one swing is one hit.
+  under a low roof. One swing hits an enemy once.
 - B counts for 6 frames.
+- Every swing has a number (`$04F6`) and a figure remembers the one that hit him last (byte `+38`, which the game never uses).
+  Needed because of the bosses: an enemy that was hit ignores the sword while `+16` counts down from 10, but a boss counts
+  twice in every step. The longer blade therefore hit him twice in one swing (Enhanced 3 to 16, Plus 1 to 8). China's
+  boss, the same buttons for 1260 pictures: 20 hits before the fix, 15 after it, 7 in the original, where every second
+  press of B is lost. Shots and sliding are not changed.
 - Not changed: damage, enemy health and behaviour, the aimed sword (Up), the sword while climbing or sliding, the
   thrown Cipher.
 

@@ -6,6 +6,8 @@ Enhanced build 15 (cartridge memory is new) and Plus build 7 were tested again, 
 (Enhanced), 2026-12-28. After the last corrections (speeches, arrow) both ran again in Mesen and Nestopia.
 Enhanced build 16 (`B3514A94`) and Plus build 8 (`0DA67054`), 2026-12-29, differ from them only in the ribbon's letters: the title and the start of the first stage
 ran in Mesen and, for the first time, in the QuickNES core. The tests below were not repeated.
+Enhanced build 17 (`ABBCFBB0`) and Plus build 9 (`8BBDD149`), 2026-12-30: title, first stage, sword, bosses and, in Plus, the arrow in nine stages in Mesen; start, walk, sword,
+menu and map in QuickNES with all memory at `$FF`. Nestopia, FCEUX and Mednafen were not repeated.
 Only what is marked "tested" was run. Everything else is an expectation from the data below, not a result.
 
 ## Emulators
@@ -16,7 +18,7 @@ Only what is marked "tested" was run. Everything else is an expectation from the
 | FCEUX 2.6.5 | tested | tested, with a restart | common test plan |
 | Mednafen 1.32.1 | tested | tested, with a restart | keys typed by the clock, checked by pictures and the save file |
 | Mesen core in RetroArch on the Steam Deck | played by the user | played by the user | first stage; a report of slowdown at the lightning could not be reproduced (below) |
-| QuickNES (libretro core `ebe10a0`, without RetroArch) | title and start only | title and start only | title, new game, first stage standing still, 60 steps in 60 pictures |
+| QuickNES (libretro core `ebe10a0`, without RetroArch) | first stage only | first stage only | title, new game, first stage: walk, sword, pause menu, map (Plus); 246 steps in 246 pictures |
 | RetroArch: FCEUmm, Mesen on a PC; Android emulators | not tested | not tested | |
 
 The common test plan: title, new game, first stage, walk, jump, pause menu, back to the stage. Plus also: choosing a slot, the save after a change of
@@ -27,6 +29,7 @@ progress (set in memory), the map, and after a new start of the emulator the slo
 |---|---|---|
 | Memory at power on: zero | tested | tested |
 | Memory at power on: random, all `$FF` (Nestopia) | tested | tested |
+| Memory at power on: all `$FF` (QuickNES, 2026-12-30; builds 16, 17, Plus 8, Plus 9) | title, start, walk, sword, menu | the same and the map |
 | PAL console (Nestopia) | tested | tested |
 
 On a PAL console the game runs at 50 pictures per second instead of 60, so it is slower, as the original is. The files are marked NTSC.
@@ -56,4 +59,4 @@ A user felt a heavy slowdown on the Steam Deck when lightning strikes and thunde
 routes, also on the lower floor beside the golden pipe; the original drops to 48 to 56 per second at the same places (`test/lag.lua`). Cause not known yet.
 
 ## Not tested anywhere
-A complete play-through, bosses, the ending; a save after really picking up a file or key; Game Genie codes for the original (they aim at code that has moved).
+A complete play-through, a boss beaten, the ending; a save after really picking up a file or key; Game Genie codes for the original (they aim at code that has moved).

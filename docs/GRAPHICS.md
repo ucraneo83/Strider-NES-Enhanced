@@ -58,8 +58,6 @@ colours belonged to the wrong place. Since the row is loaded first (`src/scroll1
 kept the colours of the room above after a drop. The rule is gone. `test/rest.lua` compares all colours and tiles whenever the camera rests: first stage
 4 of 17 times wrong before, 0 of 17 now; stages 3, 4, 7 and 10: 0 of 43.
 
-## The ENHANCED ribbon (build 13, Plus build 4)
-Our own drawing (`assets/ribbon_letters.txt`, `tools/ribbon.py`) in the style of the Ultimate projects: rows 14 and 15 of the title, columns 4 to 15, in the
-colours of the word STRIDER. 24 tiles the title does not use: `$7C-$89` and `$E3-$EC`. Code `src/title5.s` (bank 5 `$A530` or behind the map's), drawing
-`$B680-$B7FF`. `test/ribbon_sim.py` compares every dot; the screens after the title are the same as before (in Enhanced the story begins one picture later).
-Since build 16 and Plus build 8 every upright of the letters is 3 dots thick; before, those of N and A were thinner. Only this drawing changed (66 bytes, 87 dots on the title).
+## The title
+Builds 13 to 16 and Plus 4 to 8 had a ribbon with the word ENHANCED under the logo. The user had it removed on 2026-12-30: the title picture is the
+game's own again (Plus still has its line for the save slots).

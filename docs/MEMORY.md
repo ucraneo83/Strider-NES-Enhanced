@@ -74,6 +74,7 @@ A stage is 8x8 pages of 256x240, each made of 32 px blocks, those of 16 px tiles
 | 1 `$A159`, `$A16E` | slopes use the tile under the middle of the player |
 | 15 `$E6CA-E6FF`, `$E7EA-E82F`, `$FFAC-FFDF` | new helpers in unused space |
 | 1 `$9D6A`, `$9E30-9E77`, `$9EDF` | speed: map triggers |
+| 1 `$97CD`, 15 `$FF40-FF77` | one hit per swing (the second range was empty) |
 | 15 `$C386-C3C5`, `$C81A-C833` | speed: controllers, hiding unused sprites |
 | 15 `$D973-DA46`, `$DEC5-DEE5`, `$E943` | speed: map columns, tile look-up |
 | 15 `$EEF0-EF65`, `$F005-F070` | speed: drawing sprites |
@@ -96,6 +97,8 @@ A stage is 8x8 pages of 256x240, each made of 32 px blocks, those of 16 px tiles
 | `$05B6` | the colours of both screens at `$0380-03FF` are complete (else only the column needed is worked out) |
 | `$05B7-05BA`, `$05BB-05BE` | `$053B-053E` (camera) at the end of the last step; the same for the sprites on the screen |
 | `$05A5-05B4`, `$0640-064F` | what the 16 remembered 8 px cells are (line and page column; pixel and page row); bit 7 of the shape marks page rows 8 to 15 |
+| `$04F6`, `$04F7` | number of the swing (never 0); the swing an enemy is being tested against (0: a shot, or sliding) |
+| `$0238`, `$0278`, `$02B8`, `$02F8` | per figure: the swing that hit him last |
 | `$04E5-04F5` | their shapes; the last byte is for cells outside the level, which are never remembered |
 
 The original never touches `$0582-05BF`, `$0640-064F` and `$04E5-04FF` in play (`test/ramuse.lua`, first stage). Between title and stage it draws `$058E-05A4` as a line of 23 empty

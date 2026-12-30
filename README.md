@@ -36,16 +36,20 @@ Expected game data without the header: 262,144 bytes, CRC32 `02EE3706`.
 Details: `docs/SAVING.md`.
 
 ## Map (Enhanced Plus)
-Open the pause menu (Select) and press **Start**. A, B, Select or Start goes back.
+Open the pause menu (Select) and press **Start**. A, B, Select or Start goes back; Up or Down turns the arrow on or off.
 - The map shows the rooms you have visited, with their real walls. Your room is white and an arrow points at you.
 - Every save slot remembers its own rooms. Slots from Enhanced Plus build 1 go on with an empty map.
 - With many rooms the map takes up to about a second to appear. Keys, files and doors are not marked.
 
 Details: `docs/MAP.md`.
 
-## Arrow to the next goal (Enhanced Plus, trial in Kazakh)
+## Arrow to the next goal (Enhanced Plus)
 A white arrow beside H and E shows the way to the next goal, always along the real way. On a pipe an arrow down or up means: go through it.
+It works in every country. There is none in the ship and in the Red Dragon.
 When a file has to be analysed, or the next goal is in another country, it leads back to the ship: to the place where you landed. **Jump there** and you are in the Blue Dragon.
+
+**Switch it off or on:** pause menu (Select), then Start for the map, then **Up or Down**. The line below the map says ARROW ON or ARROW OFF.
+The choice is kept, one for all save slots.
 
 Details: `docs/ARROW.md`.
 
@@ -57,6 +61,7 @@ As in the original, you cannot jump twice in a row in the same direction, so one
 **Enhanced Plus**
 | Build | Date | CRC32 | Changes |
 |---|---|---|---|
+| 9 | 2026-12-30 | `8BBDD149` | the arrow works in every country and can be switched off on the map page; fixed: with key 3 in Kazakh it led to a wrong room instead of the boss (builds 6 to 8); fixed: one swing could hit a boss twice (builds 1 to 8); the title is the game's own picture again, without the ribbon |
 | 8 | 2026-12-29 | `0DA67054` | the N and A of the ENHANCED ribbon are as thick as its other letters; nothing else changed |
 | 7 | 2026-12-28 | `0CC4B7BB` | fixed: frozen figures while attacking, invisible speeches (as in Enhanced build 15); arrow: on the spike floor too, back to the ship, clearer when climbing and falling |
 | 6 | 2026-12-27 | `510A088E` | trial: an arrow to the next goal, in Kazakh only |
@@ -69,6 +74,7 @@ As in the original, you cannot jump twice in a row in the same direction, so one
 **Enhanced**
 | Build | Date | CRC32 | Changes |
 |---|---|---|---|
+| 17 | 2026-12-30 | `ABBCFBB0` | fixed: one swing could hit a boss twice (a fault of builds 3 to 16, not of the original); the title is the game's own picture again, without the ribbon |
 | 16 | 2026-12-29 | `B3514A94` | the N and A of the ENHANCED ribbon are as thick as its other letters; nothing else changed |
 | 15 | 2026-12-28 | `B2338D7B` | fixed: figures and camera froze for up to a third of a second while attacking without a pause; the texts of speeches inside a stage were invisible (faults of our earlier builds, not of the original). Needs 8 KB of cartridge memory, named in the header |
 | 14 | 2026-12-27 | `4AD73A44` | pause menu: the next goal in the right order and place, with the boots you need |
@@ -119,8 +125,9 @@ The pause menu (Select) shows where to go and what for, for example `TO EGYPT`, 
 - The sword now gives way to enemies in every other picture where they overlap; before, the enemy was missing for the whole swing.
 
 ## Not tested yet
-Playing any stage from start to end. In the other stages a robot pressed buttons at random for about a minute each (no wrong picture, no stop). Climbing, moving platforms, water, bosses, the aimed sword and the thrown Cipher, passwords and
-the ending; saving after a file or key was really picked up (the tests set the progress in memory); real hardware.
+Playing any stage from start to end. In the other stages a robot pressed buttons at random for about a minute each (no wrong picture, no stop). The fights with the bosses of
+Kazakh, China and Africa, Matic and two places of the Red Dragon were started beside the original and look alike for 15 seconds or more, but no boss was beaten. Because the
+sword answers every press, a boss takes damage faster than in the original. Climbing, moving platforms, water, the aimed sword and the thrown Cipher, passwords and the ending; saving after a file or key was really picked up (the tests set the progress in memory); real hardware.
 
 ## Compatibility
 Both versions were tested in Mesen, Nestopia, FCEUX and Mednafen: `docs/COMPATIBILITY.md`. Not tested on a real console.
@@ -133,5 +140,6 @@ Put your ROM (with the standard header, see `rom.py`) at `rom/strider.nes`; run 
 - Strider is by Capcom. This project makes no claim to the game or its data.
 - [Displaced Gamers](https://www.thetvdb.com/series/displaced-gamers/episodes/10023662), "The Physics Nightmare and Bizarre
   Jumping of Strider (NES)": their published Game Genie codes showed where the physics code is. None of their codes is used.
+- Used, not included: cc65 (assembler), Flips (patches), and for the tests Mesen, Nestopia, FCEUX, Mednafen and QuickNES. Each keeps its own licence.
 - All code in this project was built with Claude, from Anthropic, under the maintainer's supervision.
-  What this project adds is licensed under PolyForm Noncommercial 1.0.0; see [LICENSE](LICENSE).
+  What this project adds is licensed under PolyForm Noncommercial 1.0.0; see [LICENSE](LICENSE). The licence does not cover the game.

@@ -7,7 +7,6 @@ if [ "$1" = plus ]; then D=build/p; N="Strider - Enhanced Plus.nes"; DEFS="$DEFS
 mkdir -p $D
 echo "7b482029bb0bd4f32eaca9a4896fd4e8dd0c04d0  rom/strider.nes" | sha1sum -c --quiet
 python3 -I tools/mapsets.py rom/strider.nes $D/mapsets.inc
-python3 -I tools/ribbon.py assets/ribbon_letters.txt $D/ribbon.inc
 ca65 -g -I src -I $D $DEFS -o $D/s.o src/strider.s
 ld65 -C src/strider.cfg -Ln $D/s.lbl -o "$D/$N" $D/s.o
 python3 -I tools/refs.py rom/strider.nes "$D/$N"
