@@ -7,6 +7,10 @@ You need your own dump of the original cartridge. No game data are included.
 (build 4), picture and more speed (builds 5 to 12).** Walking speed,
 jump heights, Strider's pictures and animations, damage, levels, enemies, passwords and the cartridge type are as in the original.
 
+## AI disclosure
+
+What this project adds was written with Claude, an AI model from Anthropic, under the maintainer's supervision.
+
 ## Two versions
 - **Strider - Enhanced**: the original cartridge type, passwords as before.
 - **Strider - Enhanced Plus**: the same game with three save slots, autosave and a map (needs battery memory: a new file for emulators and flash cartridges).
