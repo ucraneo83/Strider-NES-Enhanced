@@ -94,7 +94,7 @@ As in the original, you cannot jump twice in a row in the same direction, so one
 
 ## The next goal
 The pause menu (Select) shows where to go and what for, for example `TO EGYPT`, `AQUA BOOTS`. For a file you hold but have not analysed it says `BLUE DRAGON`,
-`ANALYZE FILE 1`. The order was worked out from the game's own data (`docs/ROUTES.md`); it has not been played through yet.
+`ANALYZE FILE 1`. The order was worked out from the game's own data (`docs/ROUTES.md`).
 
 ## Measured (first stage, `docs/baseline`)
 | | Original | Enhanced |
